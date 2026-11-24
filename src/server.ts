@@ -12,7 +12,7 @@ import userCreate from "./routes/users/createRouter.js";
 import userLogin from "./routes/users/loginRouter.js";
 
 const app = express();
-const PORT = process.env.PORT as string;
+const PORT = Number(process.env.PORT);
 
 // Middleware
 app.use(
@@ -42,13 +42,17 @@ app.use("/users/create", userCreate);
 app.use("/users/login", userLogin);
 
 // Start Server
-try {
-  await MongoDB();
+const startServer = async () => {
+  try {
+    await MongoDB();
+    console.log("MongoDB connection established");
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("MongoDB Connection Failed:", error);
+    process.exit(1);
+  }
+};
 
-  app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-  });
-} catch (error) {
-  console.error("MongoDB Connection Failed:", error);
-  process.exit(1);
-}
+startServer();
