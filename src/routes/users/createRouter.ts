@@ -37,65 +37,65 @@ router.post("/", async (req: Request, res: Response) => {
         message: "Email already exists!",
       });
     } else {
-      const info = await transporter.sendMail({
-        from: `"Verify" <${process.env.GMAIL_USER}>`,
-        to: email,
-        subject: "Verify email",
-        text: "message",
-        // html: `
-        //     <!DOCTYPE html>
-        //     <html>
-        //     <body style="
-        //       margin: 0;
-        //       padding: 30px;
-        //       background: #f4f4f4;
-        //       font-family: Arial, sans-serif;
-        //     ">
+      // const info = await transporter.sendMail({
+      //   from: `"Verify" <${process.env.GMAIL_USER}>`,
+      //   to: email,
+      //   subject: "Verify email",
+      //   text: "message",
+      // html: `
+      //     <!DOCTYPE html>
+      //     <html>
+      //     <body style="
+      //       margin: 0;
+      //       padding: 30px;
+      //       background: #f4f4f4;
+      //       font-family: Arial, sans-serif;
+      //     ">
 
-        //       <div style="
-        //         max-width: 500px;
-        //         margin: auto;
-        //         background: white;
-        //         padding: 30px;
-        //         border-radius: 10px;
-        //         text-align: center;
-        //       ">
+      //       <div style="
+      //         max-width: 500px;
+      //         margin: auto;
+      //         background: white;
+      //         padding: 30px;
+      //         border-radius: 10px;
+      //         text-align: center;
+      //       ">
 
-        //         <h1 style="color: #2563eb;">
-        //           Welcome!
-        //         </h1>
+      //         <h1 style="color: #2563eb;">
+      //           Welcome!
+      //         </h1>
 
-        //         <h2>Hello ,</h2>
+      //         <h2>Hello ,</h2>
 
-        //         <p>
-        //           Your account has been created successfully.
-        //         </p>
+      //         <p>
+      //           Your account has been created successfully.
+      //         </p>
 
-        //         <p>
-        //           Thank you for joining us.
-        //         </p>
+      //         <p>
+      //           Thank you for joining us.
+      //         </p>
 
-        //         <a href="https://example.com"
-        //           style="
-        //             display: inline-block;
-        //             padding: 12px 25px;
-        //             background: #2563eb;
-        //             color: white;
-        //             text-decoration: none;
-        //             border-radius: 5px;
-        //           ">
-        //           Visit Website
-        //         </a>
+      //         <a href="https://example.com"
+      //           style="
+      //             display: inline-block;
+      //             padding: 12px 25px;
+      //             background: #2563eb;
+      //             color: white;
+      //             text-decoration: none;
+      //             border-radius: 5px;
+      //           ">
+      //           Visit Website
+      //         </a>
 
-        //         <p style="color: #999; margin-top: 30px;">
-        //           © 2026 Your Company
-        //         </p>
+      //         <p style="color: #999; margin-top: 30px;">
+      //           © 2026 Your Company
+      //         </p>
 
-        //       </div>
-        //     </body>
-        //     </html>
-        //   `,
-      });
+      //       </div>
+      //     </body>
+      //     </html>
+      //   `,
+      // });
       const hashedPassword = await bcrypt.hash(password, 10);
 
       const newUser = await User.create({
