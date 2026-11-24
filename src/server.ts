@@ -10,6 +10,7 @@ import MongoDB from "./mongodb.js";
 import emailRoutes from "./routes/email.js";
 import userCreate from "./routes/users/createRouter.js";
 import userLogin from "./routes/users/loginRouter.js";
+import seeUser from "./routes/users/seeUserRouter.js";
 
 const app = express();
 const PORT = Number(process.env.PORT);
@@ -40,6 +41,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/email", emailRoutes);
 app.use("/users/create", userCreate);
 app.use("/users/login", userLogin);
+app.use("/users", seeUser);
 
 // Start Server
 const startServer = async () => {
