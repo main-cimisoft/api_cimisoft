@@ -1,0 +1,54 @@
+import "dotenv/config";
+
+import express from "express";
+import type { Request, Response } from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+
+import MongoDB from "./mongodb.js";
+
+import emailRoutes from "./routes/email.js";
+import userCreate from "./routes/users/createRouter.js";
+import userLogin from "./routes/users/loginRouter.js";
+
+const app = express();
+const PORT = process.env.PORT as string;
+
+// Middleware
+app.use(
+  cors({
+    // origin: "http://localhost:3000",
+    origin: true,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+app.use(express.json());
+app.use(cookieParser());
+
+// Health Check
+app.get("/", (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: "API is running!",
+  });
+});
+
+// Routes
+app.use("/email", emailRoutes);
+app.use("/users/create", userCreate);
+app.use("/users/login", userLogin);
+
+// Start Server
+try {
+  await MongoDB();
+
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+} catch (error) {
+  console.error("MongoDB Connection Failed:", error);
+  process.exit(1);
+}
