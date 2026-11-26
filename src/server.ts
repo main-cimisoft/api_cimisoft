@@ -4,6 +4,7 @@ import express from "express";
 import type { Request, Response } from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import path from "node:path";
 
 import MongoDB from "./mongodb.js";
 
@@ -28,6 +29,15 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+// Favicon
+app.use(
+  "/favicon.ico",
+  express.static(path.resolve(__dirname, "../public/favicon.ico"), {
+    maxAge: "7d",
+    immutable: true,
+  }),
+);
 
 // Health Check
 app.get("/", (req: Request, res: Response) => {
