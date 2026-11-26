@@ -12,6 +12,7 @@ import MongoDB from "./mongodb.js";
 import emailRoutes from "./routes/email.js";
 import userCreate from "./routes/users/createRouter.js";
 import userLogin from "./routes/users/loginRouter.js";
+import userLogout from "./routes/users/logoutRouter.js";
 import cookieRoutes from "./routes/users/cookieRouter.js";
 import seeUser from "./routes/users/seeUserRouter.js";
 
@@ -58,6 +59,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/email", emailRoutes);
 app.use("/users/create", userCreate);
 app.use("/users/login", userLogin);
+app.use("/users/logout", userLogout);
 app.use("/users/cookie", cookieRoutes);
 app.use("/users", seeUser);
 
