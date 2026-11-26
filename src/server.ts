@@ -12,6 +12,7 @@ import MongoDB from "./mongodb.js";
 import emailRoutes from "./routes/email.js";
 import userCreate from "./routes/users/createRouter.js";
 import userLogin from "./routes/users/loginRouter.js";
+import cookieRoutes from "./routes/users/cookieRouter.js";
 import seeUser from "./routes/users/seeUserRouter.js";
 
 const app = express();
@@ -53,9 +54,11 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 // Routes
+
 app.use("/email", emailRoutes);
 app.use("/users/create", userCreate);
 app.use("/users/login", userLogin);
+app.use("/user/cookie", cookieRoutes);
 app.use("/users", seeUser);
 
 // Start Server
