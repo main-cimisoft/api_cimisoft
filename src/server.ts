@@ -58,7 +58,7 @@ app.get("/", (req: Request, res: Response) => {
 app.use("/email", emailRoutes);
 app.use("/users/create", userCreate);
 app.use("/users/login", userLogin);
-app.use("/user/cookie", cookieRoutes);
+app.use("/users/cookie", cookieRoutes);
 app.use("/users", seeUser);
 
 // Start Server
