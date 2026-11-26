@@ -5,6 +5,7 @@ import type { Request, Response } from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import MongoDB from "./mongodb.js";
 
@@ -15,6 +16,10 @@ import seeUser from "./routes/users/seeUserRouter.js";
 
 const app = express();
 const PORT = Number(process.env.PORT);
+
+// Directory paths
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Middleware
 app.use(
