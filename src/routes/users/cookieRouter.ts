@@ -5,7 +5,7 @@ import User from "../../models/UserModel.js";
 
 const router = Router();
 
-router.post("/", async (req: Request, res: Response) => {
+router.get("/", async (req: Request, res: Response) => {
   try {
     // Get JWT from cookie
     const token = req.cookies?.token;
@@ -24,7 +24,6 @@ router.post("/", async (req: Request, res: Response) => {
     if (!decoded.id) {
       res.status(401).json({
         success: false,
-        authenticated: false,
         message: "Invalid JWT payload",
       });
       return;
@@ -35,7 +34,7 @@ router.post("/", async (req: Request, res: Response) => {
     if (!user) {
       res.clearCookie("token", {
         httpOnly: true,
-        secure: true,
+        secure: false,
         sameSite: "lax",
         path: "/",
       });
